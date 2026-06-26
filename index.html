@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard de Modelos Predictivos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Analítica predictiva</p>
+        <h1>Dashboard interactivo de modelos</h1>
+
+      </div>
+      <div class="hero-card">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Sandoval Prado Brandon Zaid</strong>
+          <small>8NM80</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="selector-card">
+      <label for="modelSelect">Seleccionar modelo</label>
+      <select id="modelSelect" aria-label="Seleccionar modelo">
+        <option value="alumnos">Modelo de alumnos</option>
+        <option value="mortalidad">Modelo predictivo de mortalidad</option>
+        <option value="hospitalizacion">Modelo predictivo de días de hospitalización</option>
+      </select>
+    </section>
+
+    <section class="workspace">
+      <section class="form-panel">
+        <form id="predictionForm"></form>
+        <div class="actions">
+          <button type="button" id="predictBtn">Generar predicción</button>
+          <button type="button" id="resetBtn" class="secondary">Restablecer ejemplo</button>
+        </div>
+      </section>
+
+      <section class="result-panel" id="resultPanel">
+        <p class="eyebrow">Resultado</p>
+        <h2 id="resultTitle">Configura los valores</h2>
+        <p id="resultSummary">Selecciona un modelo y modifica los valores de entrada para ver la predicción.</p>
+        <div class="result-number" id="resultNumber">--</div>
+        <div class="meter" aria-hidden="true">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <div class="details" id="resultDetails"></div>
+      </section>
+    </section>
+
+    <section class="reference-panel" id="referencePanel" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Datos de referencia</p>
+          <h2>Conjunto histórico de alumnos</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Horas de estudio</th>
+              <th>Asistencia</th>
+              <th>Tareas</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody id="alumnosTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
